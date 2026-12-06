@@ -119,12 +119,20 @@
 <!-- GA4, added 2026-08-27. Single measurement ID (G-YK22BRNLFM) shared
      across the whole Sitara-family domain (sitara.systems + skies.sitara.systems
      + the folded-in EDI/ECR subdirectories) -- one property, one funnel. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YK22BRNLFM"></script>
+<!-- Skipped on local previews (localhost, file://) so dev builds don't count as visits. -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  gtag("config", "G-YK22BRNLFM");
+  (function () {
+    var h = location.hostname;
+    if (location.protocol === "file:" || h === "" || h === "localhost" || h === "127.0.0.1" || h === "[::1]" || /\.localhost$/.test(h)) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-YK22BRNLFM";
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", "G-YK22BRNLFM");
+  })();
 </script>
 {% endif %}
 </head>
